@@ -32,6 +32,18 @@ jobs:
       detect-secrets-scope: "changed"
     secrets: inherit
 
+  # Per-file code-line ratchet (shared `filelength` tool): no tracked source file
+  # may exceed 1200 code lines; a file already over is baselined in
+  # .filelength-baseline.json and may only shrink. On a pull request the shared
+  # workflow passes -base, so a PR cannot add or raise a baseline entry.
+  file-length:
+    name: File length
+    permissions:
+      contents: read
+    uses: s3ntin3l8/.github/.github/workflows/file-length.yml@main
+    with:
+      version: v0.3.0
+
   docker:
     name: Docker image build
     needs: [backend, frontend]
