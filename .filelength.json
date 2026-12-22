@@ -1,4 +1,3 @@
 {
-  "limit": 1200,
-  "exclude": ["web/node_modules/", "web/dist/"]
+  "limit": 1200
 }

@@ -117,9 +117,9 @@ Single-page app; navigation is tab state in `App.tsx` (no router library). Key f
 
 ### CI
 
-- **`ci.yml`**: gofmt → go vet → go build → go test -race → govulncheck → frontend typecheck + build → Docker image build (no push)
+- **`ci.yml`**: gofmt → go vet → go build → go test -race → govulncheck → frontend typecheck + build → file-length ratchet → Docker image build (no push)
 - **`release-please.yml`**: runs on push to `main` (Release Please) and on manual dispatch, and publishes a multi-arch image to GHCR only when a release is cut (`:X.Y.Z`, `:X.Y`, `:latest`); pushes to `main` are build-validated by `ci.yml` but not published
 
 ## File size
 
-No tracked source file (tests included) may exceed 1200 code lines (blank and comment-only lines excluded). The shared [`filelength`](https://github.com/s3ntin3l8/filelength) tool enforces it as a ratchet in the `File length` CI job: a file already over the limit is recorded in `.filelength-baseline.json` at its current size and may only shrink, and a baseline entry is never raised. New code goes in a sibling file instead of growing a large one. The check is CI-only (the repo's `.githooks` are plain shell and `filelength` is a Go binary the workflow downloads). `.filelength.json` holds the limit and excludes.
+No tracked source file (tests included) may exceed 1200 code lines (blank and comment-only lines excluded). The shared [`filelength`](https://github.com/s3ntin3l8/filelength) tool enforces it as a ratchet in the `File length` CI job: a file already over the limit is recorded in `.filelength-baseline.json` at its current size and may only shrink, and a baseline entry is never raised. New code goes in a sibling file instead of growing a large one. The check is CI-only (the repo's `.githooks` are plain shell and `filelength` is a Go binary the workflow downloads). `.filelength.json` and `.filelength-baseline.json` both carry the 1200 limit.
