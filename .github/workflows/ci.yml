@@ -19,7 +19,7 @@ jobs:
     name: Web (typecheck · build)
     uses: s3ntin3l8/.github/.github/workflows/ci-node.yml@main
     with:
-      node-version: '24'
+      node-version: '26'
       working-directory: web
       cache-dependency-path: web/package-lock.json
       test-script: test:coverage
