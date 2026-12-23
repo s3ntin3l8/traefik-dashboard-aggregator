@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.4.3](https://github.com/s3ntin3l8/traefik-dashboard-aggregator/compare/v1.4.2...v1.4.3) (2026-12-23)
+
+
+### Bug Fixes
+
+* **ci:** align CI and dev compose on the Dockerfile's Node major ([#86](https://github.com/s3ntin3l8/traefik-dashboard-aggregator/issues/86)) ([3c2e842](https://github.com/s3ntin3l8/traefik-dashboard-aggregator/commit/3c2e8426264f715cb697b357d6905f7fc9b8a2bf))
+* **ci:** pin Dockerfile and dev compose Go to the go.mod minor ([#83](https://github.com/s3ntin3l8/traefik-dashboard-aggregator/issues/83)) ([51669b7](https://github.com/s3ntin3l8/traefik-dashboard-aggregator/commit/51669b7ff45f87984535f4dd646169cdfed76efc))
+* **deps:** bump Go to 1.26.12 for stdlib vulnerability fixes ([#79](https://github.com/s3ntin3l8/traefik-dashboard-aggregator/issues/79)) ([a6c6ecc](https://github.com/s3ntin3l8/traefik-dashboard-aggregator/commit/a6c6ecc22a4fcce12998e2258fd4d0ce01b24007))
+
 ## [1.4.2](https://github.com/s3ntin3l8/traefik-dashboard-aggregator/compare/v1.4.1...v1.4.2) (2026-08-26)
 
 
