@@ -31,7 +31,26 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # Keep the Go image on the same minor as go.mod (and CI's setup-go); move
+    # all three together by hand (the floating minor tag tracks patches).
+    ignore:
+      - dependency-name: "golang"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
     groups:
       docker-images:
+        patterns:
+          - "*"
+
+  - package-ecosystem: "docker-compose"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # Keep the Go image on the same minor as go.mod (and CI's setup-go); move
+    # all three together by hand (the floating minor tag tracks patches).
+    ignore:
+      - dependency-name: "golang"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+    groups:
+      compose-images:
         patterns:
           - "*"
