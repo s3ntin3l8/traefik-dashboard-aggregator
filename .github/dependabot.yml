@@ -36,6 +36,10 @@ updates:
     ignore:
       - dependency-name: "golang"
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      # Node too: the Dockerfile's web stage, compose-dev and CI's node-version
+      # stay on one major; move them together by hand.
+      - dependency-name: "node"
+        update-types: ["version-update:semver-major"]
     groups:
       docker-images:
         patterns:
@@ -50,6 +54,10 @@ updates:
     ignore:
       - dependency-name: "golang"
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      # Node too: the Dockerfile's web stage, compose-dev and CI's node-version
+      # stay on one major; move them together by hand.
+      - dependency-name: "node"
+        update-types: ["version-update:semver-major"]
     groups:
       compose-images:
         patterns:

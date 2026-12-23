@@ -27,7 +27,7 @@ services:
           action: rebuild
 
   frontend:
-    image: node:24-alpine
+    image: node:26-alpine
     working_dir: /web
     command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
     environment:
